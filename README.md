@@ -2,7 +2,7 @@
 
 A daily 3D time-trial racer for the browser. One new track every day at **4:00 pm AEST** (06:00 UTC), the same for everyone worldwide.
 
-- **Play:** https://kerbdle.netlify.app
+- **Play:** https://kerbdle.github.io
 - **Feature checklist:** `FEATURES.md` · **Choices I made:** `DECISIONS.md` · **Track format:** `TRACK_SCHEMA.md`
 
 What's in it: 20 generated location types, mutators, deterministic physics, replays and ghosts, accounts, a server-checked daily leaderboard, seasons, coins, a shop, a creator paint editor, achievements, live multiplayer, an admin panel, the daily "top 100 at once" video, sound and offline play.
@@ -40,7 +40,7 @@ Everything can be rebound in **Settings**; mouse and tilt steering are there too
 
 | Piece | Where it runs | Cost |
 |---|---|---|
-| The game (static files) | Netlify (`kerbdle.netlify.app`) | Free |
+| The game (static files) | GitHub Pages (`kerbdle.github.io`), built by `.github/workflows/pages.yml` on every push | Free, no credits or deploy limits |
 | Accounts, leaderboards, coins, shop, admin data, multiplayer messaging | Supabase project **kerbdle** (Tokyo) | Free tier |
 | Run verifier (re-simulates every pending run) | GitHub Actions, every 30 min | Free (public repo) |
 | Daily "everyone at once" video + auto-posting | GitHub Actions, 06:35 UTC daily → GitHub Releases → YouTube/TikTok/Instagram | Free (public repo) |
@@ -71,10 +71,9 @@ At **4:35 pm AEST** every day `daily-video.yml` renders **every player's best ru
 Without a platform's secrets, that platform is skipped and the video is still made. To post a past day again: Actions → Daily race video → Run workflow.
 
 ### Deploying a new version of the game
-```bash
-npm run build                     # output in dist/
-```
-Then either drag the `dist` folder (or a zip of it) onto the Netlify project's **Deploys** page, or connect the GitHub repo in Netlify (build command `npm run build`, publish directory `dist`) so every push deploys itself.
+Push (or upload) to `main` and the **Deploy site** workflow builds the game and publishes it to https://kerbdle.github.io in about two minutes. It's free and unlimited for public repos. To redeploy by hand: Actions → Deploy site → Run workflow.
+
+The old address kerbdle.netlify.app forwards to kerbdle.github.io (it's a tiny redirect page there, so it never uses up Netlify credits).
 
 If you change anything in `handling.config.ts`, the physics version changes. Go to **Admin → Settings → Require current version** after deploying, so old cached clients can't post times.
 
@@ -84,7 +83,7 @@ If you change anything in `handling.config.ts`, the physics version changes. Go 
 
 **Become admin (once):** open the game → Profile → save a driver name → "Have an admin code?" → enter the code from the setup message. The code works once.
 
-Then **Profile → Open admin panel** (or open `https://kerbdle.netlify.app/#admin`):
+Then **Profile → Open admin panel** (or open `https://kerbdle.github.io/#admin`):
 
 | Section | What it does |
 |---|---|

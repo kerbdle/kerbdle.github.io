@@ -79,7 +79,8 @@ Every feature from the build brief and our chats, with where it stands. Updated 
 |---|---|
 | Sound: engine, tyres, surfaces, wind, location ambience, music, SFX, volume sliders | ✅ |
 | Installable app (PWA) + offline play | ✅ |
-| Website: kerbdle.netlify.app | ✅ |
+| Website: kerbdle.github.io (GitHub Pages, free and unlimited; kerbdle.netlify.app forwards there) | ✅ |
+| Search engines: title/description, link preview image, structured data, About page, sitemap, robots.txt, Google Search Console | ✅ |
 | kerbdle.com | ⚙️ Owned by someone else. Cancel the backorder (email drafted earlier) and buy kerbdle.au or kerbdle.com.au, then add it in Netlify |
 
 ## Extras I added

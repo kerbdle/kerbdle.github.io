@@ -25,7 +25,7 @@ function pwa(): Plugin {
 function stripPwa(): Plugin {
   return {
     name: 'kerbdle-strip-pwa',
-    transformIndexHtml: (html) => html.replace(/\s*<link rel="(manifest|apple-touch-icon)"[^>]*>/g, ''),
+    transformIndexHtml: (html) => html.replace(/\s*<link rel="(manifest|apple-touch-icon)"[^>]*>/g, '').replace(/\s*<link rel="icon" type="image\/png"[^>]*>/g, ''),
   };
 }
 
