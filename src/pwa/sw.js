@@ -25,7 +25,12 @@ self.addEventListener('fetch', (e) => {
     // newest page when online, cached page when offline
     e.respondWith(
       fetch(req)
-        .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('./', copy)); return res; })
+        .then((res) => {
+          // only the game page is the offline copy (not about.html or other pages)
+          const isGame = res.ok && (url.pathname === new URL('./', self.location).pathname || url.pathname.endsWith('/index.html'));
+          if (isGame) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('./', copy)); }
+          return res;
+        })
         .catch(() => caches.match('./', { ignoreVary: true }).then((r) => r || caches.match('./index.html', { ignoreVary: true }))),
     );
     return;
