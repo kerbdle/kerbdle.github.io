@@ -66,6 +66,25 @@
       <h1>Kerbdle – the daily 3D racing game</h1>
       <p>A new racing track every day at 4 pm AEST, the same for everyone. Kerbdle needs JavaScript and WebGL to run. <a href="./about.html">Read about Kerbdle and how to play</a>.</p>
     </noscript>
+    <script>
+      /* Coming from the old address (kerbdle.netlify.app)? It hands over the player's saved data in the #hash.
+         Only accepted when the old site sent it, and never overwrites anything already saved here. */
+      (function () {
+        var h = location.hash;
+        if (h.indexOf('#migrate=') !== 0) return;
+        var parts = h.slice(9).split('&then=');
+        try {
+          if (/^https:\/\/kerbdle\.netlify\.app\//.test(document.referrer)) {
+            var data = JSON.parse(decodeURIComponent(parts[0]));
+            Object.keys(data).forEach(function (k) {
+              if (!/^(kerbdle\.auth|kerbdle\.ghostSel|kerble\.(paint|settings|stats|tuning|pb\.|lb\.|replay\.))/.test(k)) return;
+              if (localStorage.getItem(k) == null && typeof data[k] === 'string') localStorage.setItem(k, data[k]);
+            });
+          }
+        } catch (e) { /* ignore */ }
+        history.replaceState(null, '', location.pathname + location.search + (parts[1] ? '#' + decodeURIComponent(parts[1]) : ''));
+      })();
+    </script>
     <script type="module" src="/src/game/main.ts"></script>
   </body>
 </html>
