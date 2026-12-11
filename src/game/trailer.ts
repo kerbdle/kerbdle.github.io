@@ -103,7 +103,7 @@ export async function startTrailer(renderer: Renderer, loadTrack: (d: TrackDef) 
       g.fillStyle = '#ffd0b8'; g.font = font(500, 28); g.fillText('4 pm AEST · same track for everyone', W / 2, H * 0.4 + 116 * U);
       g.fillStyle = '#ff5a1f'; g.fillRect(W / 2 - 250 * U, H * 0.4 + 170 * U, 500 * U, 84 * U);
       g.fillStyle = '#ffffff'; g.font = font(700, 32); g.fillText('PLAY FREE', W / 2, H * 0.4 + 224 * U);
-      g.fillStyle = '#f3f1ec'; g.font = font(700, 30); g.fillText('kerbdle.netlify.app', W / 2, H * 0.4 + 310 * U);
+      g.fillStyle = '#f3f1ec'; g.font = font(700, 30); g.fillText('kerbdle.github.io', W / 2, H * 0.4 + 310 * U);
       g.globalAlpha = 1;
     } else if (s.title) {
       const k = Math.min(1, local / 0.5);

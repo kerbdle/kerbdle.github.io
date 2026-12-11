@@ -430,3 +430,5 @@ input[type=color] { width: 44px; height: 28px; border: 1px solid var(--line); ba
 @media (hover: none) and (pointer: coarse) { .btn kbd { display: none; } }
 /* vertical Shorts player in the Videos tab */
 .vid.tall { aspect-ratio: 9 / 16; width: min(100%, calc(56vh * 9 / 16)); margin: 8px auto; }
+.menu-foot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.menu-foot a:hover { color: var(--paper); }

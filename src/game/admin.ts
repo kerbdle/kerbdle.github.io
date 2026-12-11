@@ -186,7 +186,7 @@ export class AdminPanel {
         case 'set-num': await rpc('admin_set_setting', { p_key: d.key, p_value: Number(this.v(d.src!)) }); ok('Saved'); break;
         case 'save-videos': await rpc('admin_set_setting', { p_key: 'videos', p_value: { youtube_channel: this.v('v-ch').trim(), youtube_playlist: this.v('v-pl').trim(), live: this.c('v-live'), live_url: this.v('v-url').trim(), live_platform: /twitch/.test(this.v('v-url')) ? 'twitch' : 'youtube' } }); ok('Saved'); break;
         case 'yt-copy': {
-          const text = `Kerbdle daily ${d.day}: every player racing at once #Shorts\n\nA new track drops every day at 4 pm AEST. This is every driver from ${d.day}, all on track at the same time, with the top 5 and who had the most attempts.\n\nPlay free: https://kerbdle.netlify.app\n\n#kerbdle #racing #dailygame #shorts`;
+          const text = `Kerbdle daily ${d.day}: every player racing at once #Shorts\n\nA new track drops every day at 4 pm AEST. This is every driver from ${d.day}, all on track at the same time, with the top 5 and who had the most attempts.\n\nPlay free: https://kerbdle.github.io\n\n#kerbdle #racing #dailygame #shorts`;
           await navigator.clipboard.writeText(text); ok('Title + description copied');
           break;
         }

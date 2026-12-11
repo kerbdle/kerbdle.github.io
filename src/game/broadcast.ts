@@ -216,7 +216,7 @@ export async function startBroadcast(day: string, renderer: Renderer, getDef: (d
       y += 170 * U;
       g.textAlign = 'center'; g.fillStyle = '#f3f1ec'; g.font = font(700, 30); g.fillText(`${cars.length} drivers raced today`, W / 2, y);
       g.fillStyle = '#ffd0b8'; g.font = font(500, 26); g.fillText('New track every day · 4 pm AEST', W / 2, y + 48 * U);
-      g.fillStyle = '#f3f1ec'; g.font = font(700, 30); g.fillText('kerbdle.netlify.app', W / 2, y + 100 * U);
+      g.fillStyle = '#f3f1ec'; g.font = font(700, 30); g.fillText('kerbdle.github.io', W / 2, y + 100 * U);
     }
     return out.toDataURL('image/jpeg', 0.9);
   }

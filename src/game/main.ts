@@ -315,9 +315,9 @@ function updateMenuText() {
   const d = new Date();
   (menu.querySelector('#d-date') as HTMLElement).textContent = d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
   const touch = document.body.classList.contains('touch-on');
-  (menu.querySelector('#menu-help') as HTMLElement).textContent = touch
+  (menu.querySelector('#menu-help') as HTMLElement).innerHTML = (touch
     ? 'Drag left side to steer'
-    : 'WASD drive · Space drift · F restart · Esc pause';
+    : 'WASD drive · Space drift · F restart · Esc pause') + ' · <a href="./about.html">About &amp; how to play</a>';
   updateCountdown();
   refreshBoard();
 }
@@ -1068,7 +1068,7 @@ function resultText(): string {
     `Kerbdle #${no} · ${TRACK.placeName}`,
     `⏱ ${fmtTime(sim.finishTime)}${rankTxt.startsWith('#') ? ` · ${rankTxt} of ${board.length}` : ''}`,
     sq,
-    'kerbdle.netlify.app',
+    'kerbdle.github.io',
   ].join('\n');
 }
 async function shareResult() {
