@@ -16,8 +16,8 @@ const env = process.env;
 const top = (meta.top5 ?? []).map((r, i) => `${i + 1}. ${r.name} ${r.time.toFixed(3)}`).join('\n');
 const title = meta.title ?? `KERBDLE ${meta.dateText} · ${meta.place} · ${meta.drivers} drivers at once`;
 const body = meta.top5
-  ? `Every Kerbdle player on today's track (${meta.place}, ${meta.location}), all racing at once.\n\nTop 5\n${top}\n\nMost attempts: ${meta.most?.username} (${meta.most?.count} tries)\n\nNew track every day at 4 pm AEST. Play free: https://kerbdle.netlify.app`
-  : `A new track every day at 4 pm AEST, the same for everyone. Race it, beat the daily top 5, watch everyone's ghost race at once. Play free: https://kerbdle.netlify.app`;
+  ? `Every Kerbdle player on today's track (${meta.place}, ${meta.location}), all racing at once.\n\nTop 5\n${top}\n\nMost attempts: ${meta.most?.username} (${meta.most?.count} tries)\n\nNew track every day at 4 pm AEST. Play free: https://kerbdle.github.io`
+  : `A new track every day at 4 pm AEST, the same for everyone. Race it, beat the daily top 5, watch everyone's ghost race at once. Play free: https://kerbdle.github.io`;
 const tags = '#kerbdle #racing #dailygame #browsergame #indiegame';
 
 let failed = 0;
